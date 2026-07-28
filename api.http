@@ -1,0 +1,22 @@
+###
+POST http://localhost:8080/api/clientes
+Content-Type: application/json
+
+{
+  "cpf": "60630389306",
+  "nome": "Pedro Marinho",
+  "logradouro": "Rua das Flores",
+  "numero": "123",
+  "bairro": "Centro",
+  "cidade": "Imperatriz",
+  "estado": "MA",
+  "cep": "65900000",
+  "telefone1":"9998452245",
+  "telefone2":"8888888888"
+}
+
+###
+GET http://localhost:8080/api/clientes
+
+###
+GET http://localhost:8080/api/clientes/52998224725
