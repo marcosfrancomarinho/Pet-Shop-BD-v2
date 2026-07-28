@@ -40,19 +40,6 @@ public class ClienteRepository {
         }
     }
 
-    public Cliente save(Cliente cliente) {
-        String sql = "INSERT INTO Cliente (cpf, nome, logradouro, numero, bairro, cidade, estado, cep, telefone1, telefone2) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        jdbcTemplate.update(sql, cliente.getCpf(), cliente.getNome(), cliente.getLogradouro(), cliente.getNumero(),
-                cliente.getBairro(), cliente.getCidade(), cliente.getEstado(), cliente.getCep(), cliente.getTelefone1(),
-                cliente.getTelefone2());
-        return cliente;
-    }
-
-    public List<Cliente> findAll() {
-        String sql = "SELECT *, FN_TotalGastoCliente(cpf) as total_gasto FROM Cliente";
-        return jdbcTemplate.query(sql, new ClienteRowMapper());
-    }
-
     public Cliente findByCpf(String cpf) {
         String sql = "SELECT *, FN_TotalGastoCliente(cpf) as total_gasto FROM Cliente WHERE cpf = ?";
         try {

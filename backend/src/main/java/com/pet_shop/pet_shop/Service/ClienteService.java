@@ -1,7 +1,6 @@
 package com.pet_shop.pet_shop.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,41 +17,11 @@ public class ClienteService {
     @Autowired
     private ClienteRepository clienteRepository;
 
-    public List<ClienteResponseDTO> getAllClientes() {
-        return clienteRepository.findAll().stream().map(ClienteResponseDTO::new).collect(Collectors.toList());
-    }
-
-    public ClienteResponseDTO getClienteByCpf(String cpf) {
-        Cliente cliente = clienteRepository.findByCpf(cpf);
-        if (cliente == null) {
-            throw new ResourceNotFoundException("Cliente com CPF '" + cpf + "' não encontrado.");
-        }
-        return new ClienteResponseDTO(cliente);
-    }
-
     public List<ClienteResponseDTO> buscarClientesPorNome(String nome) {
         if (nome == null || nome.trim().isEmpty()) {
             throw new IllegalArgumentException("O termo de busca não pode ser vazio.");
         }
         return clienteRepository.findByNomeContaining(nome);
-    }
-
-    public ClienteResponseDTO createCliente(ClienteRequestDTO clienteDTO) {
-        Cliente cliente = new Cliente();
-        cliente.setCpf(clienteDTO.getCpf());
-        cliente.setNome(clienteDTO.getNome());
-        cliente.setLogradouro(clienteDTO.getLogradouro());
-        cliente.setNumero(clienteDTO.getNumero());
-        cliente.setBairro(clienteDTO.getBairro());
-        cliente.setCidade(clienteDTO.getCidade());
-        cliente.setEstado(clienteDTO.getEstado());
-        cliente.setCep(clienteDTO.getCep());
-        cliente.setTelefone1(clienteDTO.getTelefone1());
-        cliente.setTelefone2(clienteDTO.getTelefone2());
-        cliente.setDataCadastro(java.time.LocalDateTime.now()); // Adiciona a data de cadastro
-
-        Cliente savedCliente = clienteRepository.save(cliente);
-        return new ClienteResponseDTO(savedCliente);
     }
 
     public ClienteResponseDTO updateCliente(String cpf, ClienteRequestDTO clienteDTO) {
@@ -86,7 +55,8 @@ public class ClienteService {
             clienteRepository.deleteByCpf(cpf);
         } catch (Exception e) {
             throw new RuntimeException(
-                    "Não é possível excluir o cliente pois existem vendas associadas a ele. Exclua primeiro as vendas relacionadas.", e);
+                    "Não é possível excluir o cliente pois existem vendas associadas a ele. Exclua primeiro as vendas relacionadas.",
+                    e);
         }
     }
 }

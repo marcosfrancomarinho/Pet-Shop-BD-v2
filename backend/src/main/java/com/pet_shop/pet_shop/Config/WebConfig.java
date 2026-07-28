@@ -1,4 +1,4 @@
-package com.pet_shop.pet_shop.config;
+package com.pet_shop.pet_shop.Config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.lang.NonNull;
